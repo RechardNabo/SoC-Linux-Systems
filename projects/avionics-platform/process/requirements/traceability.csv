@@ -1,0 +1,11 @@
+requirement_id,level,parent_ref,statement,design_ref,code_ref,test_ref
+HLR-A429-001,HLR,,"The ARINC 429 codec shall encode and decode 32-bit words using explicit label, SDI, data, SSM and parity fields.",firmware/protocols/arinc429/include/a429.h,firmware/protocols/arinc429/src/a429.c,TEST-A429-001;TEST-A429-002
+LLR-A429-001,LLR,HLR-A429-001,"The codec shall place the label in bits 0-7, SDI in bits 8-9, data in bits 10-28, SSM in bits 29-30 and parity in bit 31 of the canonical host word.",firmware/protocols/arinc429/include/a429.h,firmware/protocols/arinc429/src/a429.c,TEST-A429-001
+LLR-A429-002,LLR,HLR-A429-001,"The codec shall reject null arguments and out-of-range SDI, data or SSM inputs.",firmware/protocols/arinc429/include/a429.h,firmware/protocols/arinc429/src/a429.c,TEST-A429-003
+HLR-A429-002,HLR,,The ARINC 429 codec shall detect corrupted words by enforcing odd parity.,firmware/protocols/arinc429/include/a429.h,firmware/protocols/arinc429/src/a429.c,TEST-A429-004
+HLR-A429-003,HLR,,The ARINC 429 codec shall expose wire bit ordering explicitly instead of embedding it implicitly in the logical word representation.,docs/arinc429-notes.md,firmware/protocols/arinc429/src/a429.c,TEST-A429-005
+HLR-RB-001,HLR,,The ring buffer shall provide a bounded byte FIFO without dynamic allocation.,firmware/lib/ring_buffer/include/ring_buffer.h,firmware/lib/ring_buffer/src/ring_buffer.c,TEST-RB-002
+LLR-RB-001,LLR,HLR-RB-001,"The ring buffer initialisation shall reject null objects, null storage and zero capacity.",firmware/lib/ring_buffer/include/ring_buffer.h,firmware/lib/ring_buffer/src/ring_buffer.c,TEST-RB-001
+LLR-RB-002,LLR,HLR-RB-001,The ring buffer shall report full and empty states without overwriting unread data.,firmware/lib/ring_buffer/include/ring_buffer.h,firmware/lib/ring_buffer/src/ring_buffer.c,TEST-RB-002
+LLR-RB-003,LLR,HLR-RB-001,The ring buffer shall expose count and remaining-capacity operations and shall return to an empty state after reset.,firmware/lib/ring_buffer/include/ring_buffer.h,firmware/lib/ring_buffer/src/ring_buffer.c,TEST-RB-003
+LLR-A429-003,LLR,HLR-A429-003,The codec shall provide a bit-exact 8-bit reversal helper for interface-layer label transformations.,firmware/protocols/arinc429/include/a429.h,firmware/protocols/arinc429/src/a429.c,TEST-A429-006

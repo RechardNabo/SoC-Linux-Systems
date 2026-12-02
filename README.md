@@ -10,6 +10,7 @@ Firmware/SoC skills lab - device-separated workspace for the home-lab plan
 | `devices/<board>/` | One directory per board - all projects for that target live inside |
 | `hil/` | Lab A: pytest hardware-in-the-loop framework + CI glue |
 | `projects/mini-nic/` | Flagship: host driver + device firmware + spec (spans Pi 5 + PIC32MX795) |
+| `projects/avionics-platform/` | Advanced-embedded/avionics track: PAL, ARINC 429, DO-178C-style evidence, MCU + SoC Linux targets |
 | `tools/` | Host-side Python CLIs, flash/provision scripts, log analysis |
 | `ci/` | Self-hosted runner config, provisioning, systemd units |
 | `docs/` | reference/ (datasheets, pinouts), notes/ (code-reading, post-mortems), bug-journal/ (Lab H) |
@@ -36,3 +37,11 @@ Firmware/SoC skills lab - device-separated workspace for the home-lab plan
 - **C** Linux drivers - `devices/{rpi5,bpi-m5}` + QEMU on PC  |  **D** networking - `devices/bpi-m5` + scripts
 - **E** RTL/RISC-V - `devices/cyclone3-fpga` + QEMU  |  **F** security - `devices/{pic32mx795,esp32,stm32-*}`
 - **G** DSP - `devices/dspic30f6014`  |  **H** debug - `docs/bug-journal`
+
+## Advanced embedded / avionics track
+
+- **AP** avionics platform software - `projects/avionics-platform/`
+- Portable seeds: ARINC 429 logical codec, bounded ring buffer, PAL boundary headers
+- Process evidence: HLR/LLR requirements, deterministic trace checker, review/coverage artefacts
+- Target entry points: PIC32MX795, dsPIC30F6014, ESP32, STM32H563/H755, Pi 3B, Pi 5, BPI-M5
+- Per-target verification: Ceedling/Unity, standalone GCC, and Python hardware mocks in each MCU `projects/advanced-embedded/tests/` entrypoint

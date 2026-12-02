@@ -1,0 +1,19 @@
+:project:
+  :build_root: build
+  :test_file_prefix: test_
+  :use_exceptions: FALSE
+
+:paths:
+  :test:
+    - test
+  :source:
+    - ../../firmware/protocols/arinc429/src
+    - ../../firmware/lib/ring_buffer/src
+  :include:
+    - ../../firmware/protocols/arinc429/include
+    - ../../firmware/lib/ring_buffer/include
+    - ../../firmware/pal/include
+
+:defines:
+  :test:
+    - UNIT_TEST
